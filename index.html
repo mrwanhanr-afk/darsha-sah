@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درسها صح | نظام المدرس</title>
+<style>
+:root{--red:#d92332;--ink:#111;--muted:#777;--line:#e8e8e8;--bg:#f7f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}.btn{border:0;background:var(--red);color:white;padding:11px 16px;border-radius:9px;font-weight:bold}.btn.secondary{background:#111}.btn.light{background:white;color:#111;border:1px solid var(--line)}.btn.danger{background:#fff0f1;color:#c11;border:1px solid #ffd2d6}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.auth{background:#fff;width:min(440px,100%);padding:30px;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px #0000000a}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:23px;margin-bottom:25px}.logo{width:43px;height:43px;background:var(--red);color:#fff;border-radius:13px;display:grid;place-items:center;font-size:23px}.auth h1{font-size:23px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.8}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;font-weight:bold}.field input,.field select,.field textarea{width:100%;border:1px solid #ddd;border-radius:9px;padding:12px;background:white;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}.auth .btn{width:100%;margin-top:8px}.switch{text-align:center;margin-top:17px;font-size:13px}.switch a{color:var(--red);font-weight:bold;cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{background:#111;color:#fff;padding:22px 15px;display:flex;flex-direction:column;gap:22px}.sidebar .brand{margin:0 7px 5px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#ddd;text-align:right;padding:13px;border-radius:9px}.nav button.active,.nav button:hover{background:var(--red);color:#fff}.logout{margin-top:auto;border:1px solid #555;background:transparent;color:white;padding:11px;border-radius:9px}
+main{padding:28px;max-width:1450px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:10px}.top h1{font-size:25px;margin:0}.top small{color:#777}.panel{display:none}.panel.active{display:block}.hero{background:#111;color:white;border-radius:17px;padding:24px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:15px}.hero h2{margin:0 0 8px}.hero p{color:#ccc;margin:0;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:17px}.card .n{font-size:28px;font-weight:bold;margin-top:12px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{background:white;border:1px solid var(--line);border-radius:13px;padding:17px}.tile b{display:block;margin:9px 0}.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 0 12px}.section-title h2{font-size:19px;margin:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:180px;border:1px solid #ddd;border-radius:9px;padding:11px}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:right;padding:13px;border-bottom:1px solid var(--line);font-size:13px}th{background:#fafafa;color:#555}tr:last-child td{border:0}.empty{padding:30px;text-align:center;color:#777}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 14px}.modal-bg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:15px;z-index:5}.modal{background:white;border-radius:16px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eee;border-radius:8px;padding:7px 11px}.notice{background:#fff7e6;border:1px solid #ffe1a8;color:#765000;padding:12px;border-radius:10px;font-size:12px;line-height:1.8;margin-top:15px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{padding:12px}.sidebar .brand{justify-content:center;margin-bottom:5px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.logout{margin-top:0}main{padding:18px 13px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.hero{flex-direction:column;align-items:flex-start}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="auth" class="auth-wrap">
+ <div class="auth">
+  <div class="brand"><div class="logo">ع</div>درسها صح</div>
+  <div id="loginBox">
+   <h1>أهلاً بيك من جديد</h1><p class="muted">سجّل دخولك لإدارة فصولك وطلابك.</p>
+   <div class="field"><label>البريد الإلكتروني</label><input id="loginEmail" type="email" placeholder="name@example.com"></div>
+   <div class="field"><label>كلمة المرور</label><input id="loginPass" type="password" placeholder="كلمة المرور"></div>
+   <button class="btn" onclick="login()">تسجيل الدخول</button>
+   <div class="switch">لسه معندكش حساب؟ <a onclick="toggleAuth(true)">إنشاء حساب مدرس</a></div>
+  </div>
+  <div id="registerBox" class="hidden">
+   <h1>إنشاء حساب مدرس</h1><p class="muted">ابدأ إعداد مساحتك التعليمية.</p>
+   <div class="field"><label>اسم المدرس</label><input id="regName" placeholder="الاسم بالكامل"></div>
+   <div class="field"><label>البريد الإلكتروني</label><input id="regEmail" type="email" placeholder="name@example.com"></div>
+   <div class="field"><label>كلمة المرور</label><input id="regPass" type="password" minlength="6" placeholder="6 أحرف على الأقل"></div>
+   <div class="field"><label>المادة</label><input id="regSubject" placeholder="مثال: اللغة العربية"></div>
+   <button class="btn" onclick="register()">إنشاء الحساب</button>
+   <div class="switch">عندك حساب؟ <a onclick="toggleAuth(false)">تسجيل الدخول</a></div>
+  </div>
+  <div class="notice">نسخة تجريبية محلية: البيانات تُحفظ في المتصفح على هذا الجهاز فقط. لا تستخدم كلمة مرور حقيقية أو بيانات طلاب حساسة قبل ربط الموقع بخادم آمن.</div>
+ </div>
+</div>
+<div id="app" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand"><div class="logo">ع</div>درسها صح</div>
+  <nav class="nav">
+   <button class="active" data-page="home">▦　الرئيسية</button><button data-page="students">♙　الطلاب</button><button data-page="classes">▤　الفصول</button><button data-page="attendance">✓　الحضور والغياب</button><button data-page="assignments">✎　الواجبات</button><button data-page="grades">▣　الدرجات</button><button data-page="profile">⚙　بيانات المدرس</button>
+  </nav>
+  <button class="logout" onclick="logout()">تسجيل الخروج</button>
+ </aside>
+ <main>
+  <div class="top"><div><small>مساحتك التعليمية الخاصة</small><h1 id="pageTitle">لوحة التحكم</h1></div><b id="welcomeName"></b></div>
+  <section id="home" class="panel active">
+   <div class="hero"><div><h2 id="hello">أهلاً بيك 👋</h2><p>سجّل بيانات فصولك وطلابك وتابع شغلك من مكان واحد.</p></div><button class="btn" onclick="openModal('student')">＋ إضافة طالب</button></div>
+   <div class="stats"><div class="card">إجمالي الطلاب<div class="n" id="countStudents">0</div></div><div class="card">الفصول<div class="n" id="countClasses">0</div></div><div class="card">الواجبات<div class="n" id="countAssignments">0</div></div><div class="card">سجلات الحضور<div class="n" id="countAttendance">0</div></div></div>
+   <div class="section-title"><h2>ابدأ شغلك</h2></div>
+   <div class="cards"><div class="tile">♙<b>إدارة الطلاب</b><span class="muted">إضافة وتعديل بيانات طلابك.</span><p><button class="btn light" onclick="showPage('students')">فتح القسم</button></p></div><div class="tile">▤<b>إدارة الفصول</b><span class="muted">أنشئ فصولك ومجموعاتك.</span><p><button class="btn light" onclick="showPage('classes')">فتح القسم</button></p></div><div class="tile">✓<b>الحضور والغياب</b><span class="muted">سجّل حضور الطلاب لكل يوم.</span><p><button class="btn light" onclick="showPage('attendance')">فتح القسم</button></p></div></div>
+  </section>
+  <section id="students" class="panel"><div class="section-title"><h2>قائمة الطلاب</h2><button class="btn" onclick="openModal('student')">＋ إضافة طالب</button></div><div class="toolbar"><input id="studentSearch" placeholder="ابحث باسم الطالب..." oninput="renderStudents()"></div><div id="studentsTable" class="table-wrap"></div></section>
+  <section id="classes" class="panel"><div class="section-title"><h2>الفصول والمجموعات</h2><button class="btn" onclick="openModal('class')">＋ إضافة فصل</button></div><div id="classesTable" class="table-wrap"></div></section>
+  <section id="attendance" class="panel"><div class="section-title"><h2>تسجيل الحضور</h2><button class="btn" onclick="openModal('attendance')">＋ تسجيل حضور اليوم</button></div><div id="attendanceTable" class="table-wrap"></div></section>
+  <section id="assignments" class="panel"><div class="section-title"><h2>الواجبات</h2><button class="btn" onclick="openModal('assignment')">＋ واجب جديد</button></div><div id="assignmentsTable" class="table-wrap"></div></section>
+  <section id="grades" class="panel"><div class="section-title"><h2>الدرجات</h2><button class="btn" onclick="openModal('grade')">＋ إضافة درجة</button></div><div id="gradesTable" class="table-wrap"></div></section>
+  <section id="profile" class="panel"><div class="section-title"><h2>بيانات المدرس</h2><button class="btn" onclick="openModal('profile')">تعديل البيانات</button></div><div id="profileInfo" class="card"></div></section>
+ </main>
+</div>
+<div id="modalRoot"></div>
+<script>
+const KEY='el3abha_sa7_local_v2';let current=null,db={users:[],data:{}};
+try{db=JSON.parse(localStorage.getItem(KEY))||db}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function userData(){if(!db.data[current.email])db.data[current.email]={students:[],classes:[],attendance:[],assignments:[],grades:[]};return db.data[current.email]}
+function toggleAuth(reg){document.getElementById('loginBox').classList.toggle('hidden',reg);document.getElementById('registerBox').classList.toggle('hidden',!reg)}
+function register(){let name=val('regName'),email=val('regEmail').toLowerCase(),pass=val('regPass'),subject=val('regSubject');if(!name||!email||pass.length<6){alert('اكتب الاسم والبريد وكلمة مرور 6 أحرف على الأقل.');return}if(db.users.some(u=>u.email===email)){alert('البريد مسجل بالفعل.');return}let u={name,email,pass,subject};db.users.push(u);db.data[email]={students:[],classes:[],attendance:[],assignments:[],grades:[]};save();current=u;enter()}
+function login(){let email=val('loginEmail').toLowerCase(),pass=val('loginPass'),u=db.users.find(x=>x.email===email&&x.pass===pass);if(!u){alert('بيانات الدخول غير صحيحة أو الحساب غير موجود.');return}current=u;enter()}
+function logout(){current=null;document.getElementById('app').classList.add('hidden');document.getElementById('auth').classList.remove('hidden')}
+function enter(){document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('welcomeName').textContent=current.name;document.getElementById('hello').textContent='أهلاً بيك يا '+current.name+' 👋';refresh()}
+function val(id){return document.getElementById(id)?.value.trim()||''}
+function showPage(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));let names={home:'لوحة التحكم',students:'الطلاب',classes:'الفصول',attendance:'الحضور والغياب',assignments:'الواجبات',grades:'الدرجات',profile:'بيانات المدرس'};document.getElementById('pageTitle').textContent=names[id];renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function table(headers,rows){if(!rows.length)return '<div class="empty">لسه مفيش بيانات. اضغط على زر الإضافة للبدء.</div>';return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>'}
+function renderStudents(){let q=(val('studentSearch')||'').toLowerCase(),d=userData();document.getElementById('studentsTable').innerHTML=table(['اسم الطالب','الفصل','رقم ولي الأمر','إجراءات'],d.students.filter(s=>s.name.toLowerCase().includes(q)).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.className||'—')}</td><td>${esc(s.phone||'—')}</td><td><button class="btn danger" onclick="del('students','${s.id}')">حذف</button></td></tr>`))}
+function renderClasses(){let d=userData();document.getElementById('classesTable').innerHTML=table(['اسم الفصل','المرحلة / الصف','عدد الطلاب','إجراءات'],d.classes.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.level||'—')}</td><td>${d.students.filter(s=>s.className===c.name).length}</td><td><button class="btn danger" onclick="del('classes','${c.id}')">حذف</button></td></tr>`))}
+function renderAttendance(){let d=userData();document.getElementById('attendanceTable').innerHTML=table(['التاريخ','الطالب','الحالة'],d.attendance.map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(a.student)}</td><td>${esc(a.status)}</td></tr>`))}
+function renderAssignments(){let d=userData();document.getElementById('assignmentsTable').innerHTML=table(['الواجب','الفصل','موعد التسليم'],d.assignments.map(a=>`<tr><td>${esc(a.title)}</td><td>${esc(a.className||'—')}</td><td>${esc(a.due||'—')}</td></tr>`))}
+function renderGrades(){let d=userData();document.getElementById('gradesTable').innerHTML=table(['الطالب','التقييم','الدرجة','من'],d.grades.map(g=>`<tr><td>${esc(g.student)}</td><td>${esc(g.test)}</td><td>${esc(g.score)}</td><td>${esc(g.total)}</td></tr>`))}
+function renderProfile(){document.getElementById('profileInfo').innerHTML='<b>'+esc(current.name)+'</b><p>البريد: '+esc(current.email)+'</p><p>المادة: '+esc(current.subject||'لم تحدد')+'</p>'}
+function renderAll(){let d=userData();document.getElementById('countStudents').textContent=d.students.length;document.getElementById('countClasses').textContent=d.classes.length;document.getElementById('countAssignments').textContent=d.assignments.length;document.getElementById('countAttendance').textContent=d.attendance.length;renderStudents();renderClasses();renderAttendance();renderAssignments();renderGrades();renderProfile()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function del(type,id){if(!confirm('متأكد إنك عايز تحذف السجل؟'))return;let d=userData();d[type]=d[type].filter(x=>x.id!==id);save();refresh()}
+function refresh(){renderAll()}
+function openModal(type){let d=userData(),root=document.getElementById('modalRoot'),title='',fields='',submit='';
+const field=(id,label,placeholder='',kind='text')=>`<div class="field"><label>${label}</label><input id="m_${id}" type="${kind}" placeholder="${placeholder}"></div>`;
+const select=(id,label,opts)=>`<div class="field"><label>${label}</label><select id="m_${id}">${opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></div>`;
+if(type==='student'){title='إضافة طالب';fields=field('name','اسم الطالب')+select('className','الفصل',['',...d.classes.map(c=>c.name)])+field('phone','رقم ولي الأمر','اختياري','tel');submit=`add('students',{name:val('m_name'),className:val('m_className'),phone:val('m_phone')})`}
+if(type==='class'){title='إضافة فصل';fields=field('name','اسم الفصل','مثال: الصف الأول الإعدادي')+field('level','المرحلة / الصف');submit=`add('classes',{name:val('m_name'),level:val('m_level')})`}
+if(type==='attendance'){title='تسجيل الحضور';fields=select('student','الطالب',d.students.map(s=>s.name))+field('date','التاريخ','','date')+select('status','الحالة',['حاضر','غائب','متأخر']);submit=`add('attendance',{student:val('m_student'),date:val('m_date')||new Date().toISOString().slice(0,10),status:val('m_status')})`}
+if(type==='assignment'){title='إنشاء واجب';fields=field('title','عنوان الواجب')+select('className','الفصل',['',...d.classes.map(c=>c.name)])+field('due','موعد التسليم','','date');submit=`add('assignments',{title:val('m_title'),className:val('m_className'),due:val('m_due')})`}
+if(type==='grade'){title='إضافة درجة';fields=select('student','الطالب',d.students.map(s=>s.name))+field('test','اسم الاختبار')+`<div class="form-grid">`+field('score','الدرجة','0','number')+field('total','من','100','number')+`</div>`;submit=`add('grades',{student:val('m_student'),test:val('m_test'),score:val('m_score'),total:val('m_total')})`}
+if(type==='profile'){title='تعديل بيانات المدرس';fields=field('name','اسم المدرس',current.name)+field('subject','المادة',current.subject||'') ;submit=`updateProfile(val('m_name'),val('m_subject'))`}
+root.innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2>${title}</h2><button class="close" onclick="closeModal()">✕</button></div><div class="form-grid">${fields}</div><button class="btn" style="width:100%;margin-top:10px" onclick="${submit}">حفظ</button></div></div>`}
+function closeModal(){document.getElementById('modalRoot').innerHTML=''}
+function add(type,obj){if(Object.values(obj).some(v=>v===undefined)){alert('راجع البيانات.');return}if(type==='students'&&!obj.name||type==='classes'&&!obj.name||type==='assignments'&&!obj.title){alert('من فضلك اكتب البيانات المطلوبة.');return}obj.id=Date.now().toString()+Math.random().toString(16).slice(2);userData()[type].push(obj);save();closeModal();refresh();alert('تم الحفظ بنجاح.')}
+function updateProfile(name,subject){if(!name){alert('اكتب اسم المدرس');return}current.name=name;current.subject=subject;db.users=db.users.map(u=>u.email===current.email?current:u);save();closeModal();enter();alert('تم تحديث البيانات.')}
+</script>
+</body></html>
